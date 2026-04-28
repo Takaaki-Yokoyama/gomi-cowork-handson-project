@@ -135,31 +135,31 @@
 
 ## Step 5: Cowork の Skill として登録する
 
-- [ ] Skill 名: 
-- [ ] 起動キーワード: 
-- [ ] システムプロンプト本文を Visualizer フォームで作成した
-- [ ] Cowork が `mcp__workspace__bash` で `SKILL.md` を作成した
-- [ ] Cowork が `mcp__cowork__present_files` で SKILL.md カードをチャットに表示した
-- [ ] 表示された「スキルを保存」ボタンを押して自分の Cowork に取り込んだ
-- [ ] 動作確認 OK（起動キーワードで Skill が起動して同じ品質で出力された）
+- [x] Skill 名: my-research-MLCC
+- [x] 起動キーワード: MLCC材料調べて、積層コンデンサ材料調べて
+- [x] システムプロンプト本文を Visualizer フォームで作成した
+- [x] Cowork が `mcp__workspace__bash` で `SKILL.md` を作成した
+- [x] Cowork が `mcp__cowork__present_files` で SKILL.md カードをチャットに表示した
+- [x] 表示された「スキルを保存」ボタンを押して自分の Cowork に取り込んだ
+- [x] 動作確認 OK（起動キーワードで Skill が起動して同じ品質で出力された）
 
 **保存先（Skill に固定）**:
-- 
+- ローカルmd（日付_テーマ.md 形式）
 
 ---
 
 ## Step 6: Cowork の Schedule に登録する（Step 5 動作確認 OK 後のみ）
 
-- [ ] Schedule 名: 
-- [ ] 発火タイミング（cron 式または自然言語）: 
-- [ ] 実行 Skill（Step 5 で登録したもの）: 
-- [ ] 入力データの渡し方（パターン1 / 2 / 3）: 
-- [ ] Cowork が `mcp__scheduled-tasks__create_scheduled_task` を呼んで登録した
-- [ ] テスト発火 OK
-- [ ] 失敗時の通知設定: 
+- [x] Schedule 名: 週次MLCC材料トレンド調査（タスクID: monthly-mlcc-research）
+- [x] 発火タイミング: 毎月1日 10:00（cron: `0 10 1 * *`）次回発火: 2日後
+- [x] 実行 Skill: my-research-MLCC
+- [x] 入力データの渡し方: 固定プロンプト（直近1か月の重要トレンドを調査）
+- [x] Cowork が `mcp__scheduled-tasks__create_scheduled_task` を呼んで登録した
+- [ ] テスト発火 OK（サイドバーの「Scheduled」から「Run now」で確認推奨）
+- [x] 失敗時の通知設定: Cowork内通知（notifyOnCompletion: true）
 
 **これでどれくらい時間が浮きそうか**:
-- 
+- 毎月の手動調査が自動化。月1回のリサーチ時間（30〜60分）が不要になる見込み
 
 ---
 
